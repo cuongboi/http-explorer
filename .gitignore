@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.vsix
+
+# AI related
+ruvector.db
+.claude-flow
+.swarm

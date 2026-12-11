@@ -1,0 +1,24 @@
+@host = {{baseUrl}}
+
+###
+# @name createUser
+POST {{host}}/users
+Content-Type: application/json
+
+{
+  "name": "{{ fake.person.fullName() }}",
+  "email": "{{ fake.internet.email() }}",
+  "age": {{ fake.number.int({ min: 18, max: 80 }) }}
+}
+
+?? status == 201
+
+###
+# @name getUser
+GET {{host}}/users/{{createUser.id}}
+Accept: application/json
+
+###
+# @name deleteUser
+DELETE {{host}}/users/{{createUser.id}}
+Authorization: Bearer {{token}}

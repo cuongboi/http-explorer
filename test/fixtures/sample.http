@@ -1,0 +1,108 @@
+@host = https://httpbin.org
+@user = alice
+
+###
+
+# @name login
+POST {{host}}/post
+Content-Type: application/json
+# X-Debug: 1
+
+{
+  "user": "{{user}}",
+  "id": "{{$uuid}}"
+}
+
+?? status == 200
+### Get profile
+GET {{host}}/anything
+  ?q=explorer
+  &lang=en
+Authorization: Bearer {{login.json.user}}
+...defaultHeaders
+
+GET https://httpbin.org/get HTTP/1.1
+
+# @name third
+GET https://httpbin.org/headers
+### Update item
+PUT {{host}}/put
+Content-Type: application/json
+
+{"name": "updated"}
+
+### Patch item
+PATCH {{host}}/patch
+Content-Type: application/json
+
+{"name": "patched"}
+
+### Delete item
+DELETE {{host}}/delete
+
+### Head
+HEAD https://httpbin.org/get
+
+### Options
+OPTIONS https://httpbin.org/get
+
+### Form login
+POST {{host}}/post
+Content-Type: application/x-www-form-urlencoded
+
+user={{user}}
+&pass=secret
+
+### Upload file
+POST {{host}}/post
+Content-Type: multipart/form-data; boundary=WebKitFormBoundary
+
+--WebKitFormBoundary
+Content-Disposition: form-data; name="text"
+
+hello
+--WebKitFormBoundary
+Content-Disposition: form-data; name="file"; filename="data.json"
+Content-Type: application/json
+
+< ./data.json
+--WebKitFormBoundary--
+
+### GraphQL
+POST https://countries.trevorblades.com/graphql
+Content-Type: application/json
+
+query Country($code: ID!) {
+  country(code: $code) { name capital }
+}
+
+{
+  "code": "VN"
+}
+
+### gRPC
+# @proto ./service.proto
+GRPC grpcb.in:9000/hello.HelloService/SayHello
+
+{"greeting": "world"}
+
+### WebSocket
+WS wss://echo.websocket.org
+
+{"msg": "hi"}
+
+### Server-sent events
+SSE https://sse.dev/test
+
+### MQTT
+MQTT tcp://broker.hivemq.com
+Topic: explorer/test
+
+hello mqtt
+
+### AMQP
+AMQP amqp://guest:guest@localhost:5672
+amqp_method: publish
+amqp_queue: explorer
+
+hello amqp

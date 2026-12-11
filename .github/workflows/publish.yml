@@ -1,0 +1,48 @@
+name: Publish to VS Code Marketplace
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # OIDC token for Marketplace Trusted Publishing (no PAT, no Azure)
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: marketplace
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Check tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          PKG="v$(node -p "require('./package.json').version")"
+          [ "$PKG" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} != package.json $PKG"; exit 1; }
+
+      - name: Build and test
+        run: |
+          bun run build
+          bun run test
+
+      - name: Package
+        run: npx -y @vscode/vsce@latest package --no-dependencies -o http-explorer.vsix
+
+      - name: Publish
+        run: npx -y @vscode/vsce@latest publish --oidc --packagePath http-explorer.vsix
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vsix
+          path: http-explorer.vsix

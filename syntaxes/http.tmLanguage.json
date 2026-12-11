@@ -1,0 +1,83 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "HTTP",
+  "scopeName": "source.http",
+  "patterns": [
+    { "include": "#separator" },
+    { "include": "#metadata" },
+    { "include": "#comment" },
+    { "include": "#variable-definition" },
+    { "include": "#request-line" },
+    { "include": "#header" },
+    { "include": "#assert" },
+    { "include": "#file-import" },
+    { "include": "#template" },
+    { "include": "#json-tokens" }
+  ],
+  "repository": {
+    "separator": {
+      "match": "^(###)(.*)$",
+      "captures": { "1": { "name": "keyword.control.separator.http" }, "2": { "name": "entity.name.section.http" } }
+    },
+    "metadata": {
+      "match": "^\\s*(#|//)\\s*(@[\\w-]+)(.*)$",
+      "captures": {
+        "1": { "name": "comment.line.http" },
+        "2": { "name": "storage.type.annotation.http" },
+        "3": { "name": "string.unquoted.metadata.http" }
+      }
+    },
+    "comment": { "match": "^\\s*(#|//).*$", "name": "comment.line.http" },
+    "variable-definition": {
+      "match": "^(@)([\\w.-]+)\\s*(=)\\s*(.*)$",
+      "captures": {
+        "1": { "name": "punctuation.definition.variable.http" },
+        "2": { "name": "variable.other.definition.http" },
+        "3": { "name": "keyword.operator.assignment.http" },
+        "4": { "patterns": [{ "include": "#template" }, { "match": ".*", "name": "string.unquoted.http" }] }
+      }
+    },
+    "request-line": {
+      "match": "^(GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS|CONNECT|TRACE|PROPFIND|PROPPATCH|COPY|MOVE|LOCK|UNLOCK|CHECKOUT|REPORT|MERGE|MKACTIVITY|MKWORKSPACE|VERSION-CONTROL|WS|SSE|GRPC|MQTT|AMQP)\\s+(\\S+)(?:\\s+(HTTP/[\\d.]+))?\\s*$",
+      "captures": {
+        "1": { "name": "keyword.control.http-method.http" },
+        "2": { "patterns": [{ "include": "#template" }, { "match": "[^{\\s]+", "name": "markup.underline.link.http" }] },
+        "3": { "name": "constant.language.http-version.http" }
+      }
+    },
+    "header": {
+      "match": "^([\\w!#$%&'*+.^`|~-]+)(:)\\s?(.*)$",
+      "captures": {
+        "1": { "name": "support.type.property-name.header.http" },
+        "2": { "name": "punctuation.separator.key-value.http" },
+        "3": { "patterns": [{ "include": "#template" }, { "match": ".*", "name": "string.unquoted.header-value.http" }] }
+      }
+    },
+    "assert": { "match": "^\\s*(\\?\\?)(.*)$", "captures": { "1": { "name": "keyword.operator.assert.http" }, "2": { "name": "string.unquoted.assert.http" } } },
+    "file-import": { "match": "^\\s*(<@?\\w*)\\s+(.+)$", "captures": { "1": { "name": "keyword.operator.import.http" }, "2": { "name": "string.unquoted.path.http" } } },
+    "template": {
+      "begin": "\\{\\{",
+      "end": "\\}\\}",
+      "beginCaptures": { "0": { "name": "punctuation.definition.template-expression.begin.http" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.template-expression.end.http" } },
+      "contentName": "meta.embedded.expression.http",
+      "patterns": [
+        { "match": "\\b(fake)(\\.)([\\w]+)(\\.)([\\w]+)", "captures": {
+          "1": { "name": "support.class.faker.http" },
+          "3": { "name": "support.variable.property.faker.http" },
+          "5": { "name": "support.function.faker.http" }
+        } },
+        { "match": "\\$[\\w.]+", "name": "variable.language.dynamic.http" },
+        { "include": "source.js" }
+      ]
+    },
+    "json-tokens": {
+      "patterns": [
+        { "match": "\"(?:[^\"\\\\]|\\\\.)*\"(?=\\s*:)", "name": "support.type.property-name.json" },
+        { "begin": "\"", "end": "\"", "name": "string.quoted.double.json", "patterns": [{ "include": "#template" }, { "match": "\\\\.", "name": "constant.character.escape.json" }] },
+        { "match": "\\b(true|false|null)\\b", "name": "constant.language.json" },
+        { "match": "-?\\b\\d+(\\.\\d+)?([eE][+-]?\\d+)?\\b", "name": "constant.numeric.json" }
+      ]
+    }
+  }
+}

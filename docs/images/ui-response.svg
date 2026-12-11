@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Response panel">
+<title>Response panel</title>
+<rect width="960" height="440" rx="10" fill="#1e1e1e"/>
+<rect width="960" height="34" rx="10" fill="#323233"/><rect y="24" width="960" height="10" fill="#323233"/>
+<circle cx="18" cy="17" r="6" fill="#ff5f57"/>
+<circle cx="36" cy="17" r="6" fill="#febc2e"/>
+<circle cx="54" cy="17" r="6" fill="#28c840"/>
+<text x="480.0" y="22" font-size="12" fill="#8b8b8b" font-weight="400" text-anchor="middle">Response panel</text>
+<rect x="16" y="50" width="928" height="374" rx="6" fill="#252526" stroke="#3c3c3c"/>
+<text x="32" y="78" font-size="13" fill="#d4d4d4" font-weight="600" text-anchor="start">Response</text>
+<rect x="120" y="64" width="64" height="20" rx="4" fill="#16a34a" opacity="0.2"/><text x="152" y="78" font-size="11" fill="#16a34a" font-weight="700" text-anchor="middle">200 OK</text>
+<text x="200" y="78" font-size="12" fill="#8b8b8b" font-weight="400" text-anchor="start">182 ms  ·  1.2 KB</text>
+<text x="920" y="78" font-size="12" fill="#2563eb" font-weight="400" text-anchor="end">Open in editor</text>
+<text x="32" y="110" font-size="12" fill="#ffffff" font-weight="600" text-anchor="start">Body</text>
+<rect x="32" y="116" width="28" height="2" fill="#2563eb"/><text x="88" y="110" font-size="12" fill="#8b8b8b" font-weight="400" text-anchor="start">Headers (9)</text>
+<text x="193" y="110" font-size="12" fill="#8b8b8b" font-weight="400" text-anchor="start">Tests ✓ 1/1</text>
+<text x="298" y="110" font-size="12" fill="#8b8b8b" font-weight="400" text-anchor="start">Console</text>
+<text x="375" y="110" font-size="12" fill="#8b8b8b" font-weight="400" text-anchor="start">Sent request</text>
+<line x1="32" y1="119" x2="928" y2="119" stroke="#3c3c3c"/>
+<text x="44" y="148" font-size="13" fill="#d4d4d4" font-weight="400" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace">{</text>
+<text x="44" y="172" font-size="13" fill="#9cdcfe" font-weight="400" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace">  "json": {</text>
+<text x="44" y="196" font-size="13" fill="#ce9178" font-weight="400" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace">    "user": "alice",</text>
+<text x="44" y="220" font-size="13" fill="#ce9178" font-weight="400" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace">    "id": "3f2c9a5e-7d1b-4a8e-9c4f-2b6e8d1a0f53"</text>
+<text x="44" y="244" font-size="13" fill="#d4d4d4" font-weight="400" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace">  },</text>
+<text x="44" y="268" font-size="13" fill="#ce9178" font-weight="400" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace">  "url": "https://httpbin.org/post",</text>
+<text x="44" y="292" font-size="13" fill="#9cdcfe" font-weight="400" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace">  "headers": { "Content-Type": "application/json" }</text>
+<text x="44" y="316" font-size="13" fill="#d4d4d4" font-weight="400" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace">}</text>
+<rect x="630" y="140" width="290" height="86" rx="6" fill="#1e1e1e" stroke="#16a34a"/>
+<text x="644" y="164" font-size="12" fill="#d4d4d4" font-weight="600" text-anchor="start">Tests</text>
+<text x="644" y="188" font-size="12" fill="#16a34a" font-weight="400" text-anchor="start">✓ status is 200</text>
+<text x="644" y="210" font-size="12" fill="#8b8b8b" font-weight="400" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace">setVar token = eyJhbGciOi…</text>
+</svg>
