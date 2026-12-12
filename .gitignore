@@ -1,6 +1,13 @@
 node_modules/
 dist/
 *.vsix
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
 # AI related
 ruvector.db

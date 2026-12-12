@@ -92,15 +92,15 @@ Use inside templates as `{{ fake.<module>.<method>() }}`. Samples are for locale
 
 ## date
 
-- `fake.date.anytime()` — e.g. `"2027-05-08T20:29:55.345Z"`
+- `fake.date.anytime()` — e.g. `"2027-05-08T20:57:53.199Z"`
 - `fake.date.between()`
 - `fake.date.betweens()`
-- `fake.date.birthdate()` — e.g. `"1968-11-08T18:25:05.394Z"`
-- `fake.date.future()` — e.g. `"2027-12-01T08:25:03.359Z"`
+- `fake.date.birthdate()` — e.g. `"1968-11-08T18:53:03.253Z"`
+- `fake.date.future()` — e.g. `"2027-12-01T08:53:01.219Z"`
 - `fake.date.month()` — e.g. `September`
-- `fake.date.past()` — e.g. `"2026-03-13T13:13:09.799Z"`
-- `fake.date.recent()` — e.g. `"2026-12-11T03:32:25.344Z"`
-- `fake.date.soon()` — e.g. `"2026-12-11T22:49:40.155Z"`
+- `fake.date.past()` — e.g. `"2026-03-13T13:41:07.659Z"`
+- `fake.date.recent()` — e.g. `"2026-12-11T04:00:23.204Z"`
+- `fake.date.soon()` — e.g. `"2026-12-11T23:17:38.015Z"`
 - `fake.date.timeZone()` — e.g. `America/Indiana/Petersburg`
 - `fake.date.weekday()` — e.g. `Friday`
 
@@ -143,7 +143,7 @@ Use inside templates as `{{ fake.<module>.<method>() }}`. Samples are for locale
 ## git
 
 - `fake.git.branch()` — e.g. `application-copy`
-- `fake.git.commitDate()` — e.g. `Fri Dec 11 11:52:59 2026 -1100`
+- `fake.git.commitDate()` — e.g. `Fri Dec 11 12:20:57 2026 -1100`
 - `fake.git.commitEntry()` — e.g. `commit 62fddab63abf98b7ec9aa2dbc7d80d27eecd967e
 Author: ...`
 - `fake.git.commitMessage()` — e.g. `quantify optical application`
@@ -185,7 +185,7 @@ Author: ...`
 - `fake.internet.ip()` — e.g. `32.254.66.238`
 - `fake.internet.ipv4()` — e.g. `32.199.156.178`
 - `fake.internet.ipv6()` — e.g. `33e4:7dae:3403:6312:a48b:f0bd:1de1:6ba4`
-- `fake.internet.jwt()` — e.g. `eyJhbGciOiJIUzM4NCIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTY5MzUw...`
+- `fake.internet.jwt()` — e.g. `eyJhbGciOiJIUzM4NCIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTY5MzY3...`
 - `fake.internet.jwtAlgorithm()` — e.g. `RS512`
 - `fake.internet.mac()` — e.g. `96:7f:29:89:0d:e9`
 - `fake.internet.password()` — e.g. `cxdWZIfyxKpxsRY`
@@ -289,7 +289,7 @@ Subito confort...`
 - `fake.string.octal()` — e.g. `0o0`
 - `fake.string.sample()` — e.g. `r{{f-g##?N`
 - `fake.string.symbol()` — e.g. `]`
-- `fake.string.ulid()` — e.g. `01M9JVZ4RRNE8ZDE5SP72NM8Y4`
+- `fake.string.ulid()` — e.g. `01M9JXJBA5NE8ZDE5SP72NM8Y4`
 - `fake.string.uuid()` — e.g. `6f6a64f6-e330-4a5d-87f2-dccdca20e9c7`
 
 ## system
